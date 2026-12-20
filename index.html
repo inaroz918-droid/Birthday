@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sarkar 💖</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* / */
+.midnight-section {
+  position: relative;
+  margin-top: 64px;
+  min-height: 82vh;
+  border-radius: 34px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 60px 24px;
+  background: radial-gradient(circle at 75% 22%, #232957 0%, #0d1229 48%, #04060e 100%);
+  box-shadow: 0 24px 65px rgba(4, 6, 14, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#starfield-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Soft Moon Glow */
+.moon-glow {
+  position: absolute;
+  top: 52px;
+  right: 9%;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(254, 240, 138, 0.25) 0%, rgba(196, 181, 253, 0.08) 55%, transparent 75%);
+  animation: moonPulse 6s ease-in-out infinite alternate;
+  z-index: 1;
+}
+
+.crescent-moon {
+  position: absolute;
+  top: 82px;
+  right: calc(9% + 36px);
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: -18px 14px 0 0 #fef9c3;
+  filter: drop-shadow(0 0 18px rgba(254, 249, 195, 0.65));
+  animation: moonFloat 7s ease-in-out infinite;
+  z-index: 2;
+}
+
+@keyframes moonPulse {
+  from { transform: scale(0.95); opacity: 0.7; }
+  to { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes moonFloat {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50% { transform: translateY(-10px) rotate(-2deg); }
+}
+
+/* Floating Text */
+.midnight-content {
+  position: relative;
+  z-index: 3;
+  max-width: 700px;
+  animation: floatText 6s ease-in-out infinite;
+}
+
+@keyframes floatText {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.night-tag {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  letter-spacing: 0.8px;
+  color: #e9d5ff;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(233, 213, 255, 0.25);
+  margin-bottom: 22px;
+}
+
+.night-sub {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: #cbd5e1;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.night-main {
+  font-family: 'Fredoka', sans-serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  background: linear-gradient(90deg, #fef08a, #f9a8d4, #c4b5fd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 22px rgba(244, 114, 182, 0.3));
+  margin-bottom: 14px;
+}
+
+.night-mid {
+  font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+  color: #f1f5f9;
+  font-weight: 400;
+  margin-bottom: 18px;
+}
+
+.night-mid span {
+  color: #fb7185;
+  display: inline-block;
+  animation: heartbeat 1.8s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}
+
+.night-name {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: clamp(1.3rem, 3vw, 1.9rem);
+  font-weight: 600;
+  color: #fde68a;
+  letter-spacing: 2px;
+  text-shadow: 0 0 18px rgba(253, 230, 138, 0.55);
+}
+/*  */
+    :root {
+      --bg1: #fff1f5;
+      --bg2: #f5ebff;
+      --bg3: #eef6ff;
+      --ink: #334155;
+      --muted: #64748b;
+      --rose: #e11d48;
+      --violet: #9333ea;
+      --glass: rgba(255, 255, 255, 0.84);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--ink);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3));
+      background-size: 300% 300%;
+      animation: bgShift 14s ease infinite;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating Hearts */
+    .hearts-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .heart-float {
+      position: absolute;
+      bottom: -40px;
+      animation: riseHeart linear infinite;
+      opacity: 0.55;
+      filter: drop-shadow(0 4px 8px rgba(225, 29, 72, 0.14));
+    }
+
+    @keyframes riseHeart {
+      0% { transform: translateY(0) scale(0.85) rotate(-8deg); opacity: 0; }
+      15% { opacity: 0.65; }
+      100% { transform: translateY(-115vh) scale(1.15) rotate(14deg); opacity: 0; }
+    }
+
+    /* Full-Screen Hero Section */
+    .hero-screen {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+    }
+
+    .hero {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      min-height: 78vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 72px 28px 54px;
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      border-radius: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 50px rgba(147, 51, 234, 0.1);
+      animation: softPop 0.7s ease;
+    }
+
+    @keyframes softPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 4 Shayari (...) Buttons */
+    .more-group {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .more-btn {
+      min-width: 42px;
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid #f3d5e3;
+      background: #fff;
+      color: var(--rose);
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.12);
+      transition: transform 0.25s ease, background 0.25s ease;
+    }
+
+    .more-btn:hover {
+      transform: translateY(-2px) scale(1.06);
+      background: #fff1f5;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--rose);
+      background: rgba(255, 228, 236, 0.85);
+      margin-bottom: 16px;
+      animation: pulsePill 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pulsePill {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 500;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #e11d48, #9333ea);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+      min-height: 1.25em;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      font-size: 1rem;
+      line-height: 1.8;
+      color: #475569;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 500;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-main {
+      color: #fff;
+      background: linear-gradient(135deg, #f43f5e, #a855f7);
+      box-shadow: 0 10px 22px rgba(244, 63, 94, 0.24);
+    }
+
+    .btn-main:hover { transform: translateY(-2px); box-shadow: 0 14px 26px rgba(244, 63, 94, 0.34); }
+
+    .btn-soft {
+      background: #fff;
+      color: #6b21a8;
+      border: 1.5px solid #e9d5ff;
+    }
+
+    .btn-soft:hover {
+      background: #f5ebff;
+      transform: translateY(-2px);
+    }
+
+    /* Main Content Area */
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 20px 80px;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .tab {
+      padding: 11px 26px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.72);
+      color: #6b21a8;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.28s ease;
+      box-shadow: 0 8px 20px rgba(147, 51, 234, 0.06);
+    }
+
+    .tab.active {
+      color: #fff;
+      border-color: transparent;
+      background: linear-gradient(135deg, #ec4899, #9333ea);
+      box-shadow: 0 12px 24px rgba(147, 51, 234, 0.26);
+      transform: translateY(-2px);
+    }
+
+    /* Sections */
+    .panel { display: none; animation: fadeUp 0.45s ease; }
+    .panel.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-title {
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 500;
+      font-size: 1.65rem;
+      color: #6b21a8;
+      margin-bottom: 22px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--glass);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 12px 28px rgba(107, 33, 168, 0.07);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 18px 36px rgba(225, 29, 72, 0.14);
+    }
+
+    .thumb {
+      width: 100%;
+      height: 265px;
+      overflow: hidden;
+      background: #fdf2f8;
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .thumb img { transform: scale(1.06); }
+
+    .caption {
+      padding: 16px 18px;
+      text-align: center;
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: #334155;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Modals */
+    .overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .overlay.open { display: flex; }
+
+    .box {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      background: #fff;
+      border-radius: 24px;
+      padding: 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+      animation: softPop 0.28s ease;
+    }
+
+    .box img {
+      width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+
+    /* Full-Page Lightbox for Heart Section */
+    .full-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(10, 14, 26, 0.94);
+      backdrop-filter: blur(8px);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .full-overlay.open { display: flex; }
+
+    .full-close {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--rose);
+      color: #fff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(225, 29, 72, 0.4);
+      z-index: 1102;
+    }
+
+    .full-overlay img {
+      max-width: 96vw;
+      max-height: 84vh;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      animation: softPop 0.28s ease;
+    }
+
+    .full-caption {
+      margin-top: 14px;
+      color: #f8fafc;
+      font-size: 1rem;
+      text-align: center;
+      max-width: 700px;
+    }
+
+    .shayari-heart {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: pulsePill 2s ease-in-out infinite;
+    }
+
+    .shayari-text {
+      font-size: 1.04rem;
+      line-height: 1.85;
+      color: #334155;
+      font-style: italic;
+      padding: 6px 6px 12px;
+    }
+
+    .x-btn {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: var(--rose);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
+    }
+
+    #confetti {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    /* Mobile Responsive Patch Only */
+html, body {
+  overflow-x: clip;
+}
+
+@media (max-width: 640px) {
+  .hero-screen {
+    min-height: 100dvh;
+    padding: 16px 12px;
+  }
+
+  .hero {
+    min-height: 84dvh;
+    padding: 112px 16px 36px;
+    border-radius: 24px;
+  }
+
+  .more-group {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.65rem, 6.2vw, 2.4rem);
+    line-height: 1.2;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tabs {
+    gap: 8px;
+  }
+
+  .tab {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 10px 14px;
+    font-size: 0.86rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .thumb {
+    height: 175px;
+  }
+
+  .caption {
+    padding: 10px;
+    font-size: 0.78rem;
+    line-height: 1.42;
+  }
+
+  .midnight-section {
+    min-height: 68dvh;
+    padding: 92px 16px 48px;
+    border-radius: 22px;
+  }
+
+  .moon-glow {
+    width: 92px;
+    height: 92px;
+    top: 18px;
+    right: 5%;
+  }
+
+  .crescent-moon {
+    width: 46px;
+    height: 46px;
+    top: 34px;
+    right: calc(5% + 20px);
+  }
+
+  .full-overlay img {
+    max-width: 96vw;
+    max-height: 78dvh;
+  }
+}
+
+@media (max-width: 375px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .thumb {
+    height: 240px;
+  }
+}
+/* Fix Footer Placement + 320px Mobile Polish */
+.wrap > footer,
+footer {
+  display: block;
+  clear: both;
+  width: 100%;
+  margin: 28px auto 16px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .midnight-section {
+    min-height: auto;
+    padding: 96px 16px 44px;
+    flex-direction: column;
+  }
+
+  .night-tag {
+    max-width: 185px;
+    line-height: 1.35;
+    padding: 7px 14px;
+    font-size: 0.74rem;
+    margin-bottom: 16px;
+  }
+
+  .night-sub {
+    font-size: 0.82rem;
+    letter-spacing: 2px;
+  }
+
+  .night-main {
+    font-size: clamp(1.35rem, 6.2vw, 2.2rem);
+    line-height: 1.22;
+    overflow-wrap: anywhere;
+  }
+
+  .night-mid {
+    font-size: 0.98rem;
+  }
+
+  .night-name {
+    font-size: 1.25rem;
+  }
+
+  .moon-glow {
+    width: 78px;
+    height: 78px;
+    top: 14px;
+    right: 12px;
+  }
+
+  .crescent-moon {
+    width: 40px;
+    height: 40px;
+    top: 28px;
+    right: 26px;
+  }
+}
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti"></canvas>
+  <div class="hearts-layer" id="hearts-layer"></div>
+
+  <!-- Full-Screen Home Page -->
+  <section class="hero-screen">
+    <header class="hero">
+      <!-- 4 (...) Shayari Buttons -->
+      <div class="more-group">
+        <button class="more-btn" title="Note 1" onclick="openShayari(1)">...</button>
+        <button class="more-btn" title="Note 2" onclick="openShayari(2)">...</button>
+        <button class="more-btn" title="Note 3" onclick="openShayari(3)">...</button>
+        <button class="more-btn" title="Note 4" onclick="openShayari(4)">...</button>
+      </div>
+
+      <div class="pill">💖 Wishes for you sarkar </div>
+      <h1 id="typed"></h1>
+      <p>
+        May your birthday bring quiet peace, real smiles, and every blessing your heart holds.
+        Tap any <strong>...</strong> above for a special verse, or scroll down to explore both corners.
+      </p>
+      <div class="actions">
+        <button class="btn btn-main" onclick="burst()">Send Confetti 🎉</button>
+        <button class="btn btn-soft" onclick="scrollToSections()">Explore Below ↓</button>
+      </div>
+    </header>
+  </section>
+
+  <div class="wrap" id="sections-area">
+    <!-- Tabs: My Face For You FIRST, My Heart For You SECOND -->
+    <nav class="tabs">
+      <button class="tab active" id="tab-face" onclick="setTab('face')">😊 My Face For You</button>
+      <button class="tab" id="tab-heart" onclick="setTab('heart')">💖 My Heart For You</button>
+    </nav>
+
+    <!-- 1. My Face For You (Active by Default) -->
+    <section id="panel-face" class="panel active">
+      <h2 class="panel-title">My Face For You 😊</h2>
+      <div class="grid">
+        <div class="card" onclick="openFaceCard(this)">
+          <div class="thumb"><img src="./138440.jpg.jpeg" alt="138440"></div>
+          <div class="caption">Wishing you a Happy Birthday with this exact level of cuteness, innocence, and a pure heart.</div>
+        </div>
+
+        <div class="card" onclick="openFaceCard(this)">
+          <div class="thumb"><img src="./138437.jpg.jpeg" alt="138437"></div>
+          <div class="caption">Literally what I feel like doing when I'm mad and you don't even try to convince me.</div>
+        </div>
+
+        <div class="card" onclick="openFaceCard(this)">
+          <div class="thumb"><img src="./138436.jpg.jpeg" alt="138436"></div>
+          <div class="caption">Me, when you ignore me for too long.</div>
+        </div>
+
+        <div class="card" onclick="openFaceCard(this)">
+          <div class="thumb"><img src="./138435.jpg.jpeg" alt="138435"></div>
+          <div class="caption">Sitting in the corner upset and nobody even comes to cheer me up.</div>
+        </div>
+
+        <div class="card" onclick="openFaceCard(this)">
+          <div class="thumb"><img src="./138431.jpg.jpeg" alt="138431"></div>
+          <div class="caption">Just me quietly trying to sneak into your heart.</div>
+        </div>
+
+        <div class="card" onclick="openFaceCard(this)">
+          <div class="thumb"><img src="./138434.jpg.jpeg" alt="138434"></div>
+          <div class="caption">SARKAR stop making me angry</div>
+        </div>
+
+        <div class="card" onclick="openFaceCard(this)">
+          <div class="thumb"><img src="./138433.jpg.jpeg" alt="138433"></div>
+          <div class="caption">This is exactly how you leave me crying every time.</div>
+        </div>
+
+        <div class="card" onclick="openFaceCard(this)">
+          <div class="thumb"><img src="./138432.jpg.jpeg" alt="138432"></div>
+          <div class="caption">Sending you the purest prayers straight from my heart always wishing the best for you.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. My Heart For You (3 Existing + 9 More = 12 Cards, Opens Full-Page) -->
+    <section id="panel-heart" class="panel">
+      <h2 class="panel-title">My Heart For You 💖</h2>
+      <div class="grid">
+        <!-- Existing 3 Pics -->
+        <div class="card" onclick="openHeartFull(this)">
+          <div class="thumb">
+            <img src="./WhatsApp Image 2026-12-20 at 1.39.09 PM (1).jpeg" alt="Heart 1">
+          </div>
+          <div class="caption">"May Allah protect your smile and keep your heart at peace."</div>
+        </div>
+
+        <div class="card" onclick="openHeartFull(this)">
+          <div class="thumb">
+            <img src="./WhatsApp Image 2026-12-20 at 1.39.11 PM (1).jpeg" alt="Heart 2">
+          </div>
+          <div class="caption">"Endless barakah, health, and gentle moments in every step."</div>
+        </div>
+
+        <div class="card" onclick="openHeartFull(this)">
+          <div class="thumb">
+            <img src="./WhatsApp Image 2026-12-20 at 1.39.12 PM (3).jpeg" alt="Heart 3">
+          </div>
+          <div class="caption">"Always praying for your happiness—today and always."</div>
+        </div>
+
+        <!-- 9 More Pics (Yahan apni baqi 9 pics ke filenames laga dena) -->
+        <div class="card" onclick="openHeartFull(this)">
+          <div class="thumb">
+            <img src="./WhatsApp Image 2026-12-20 at 1.39.11 PM.jpeg">
+          </div>
+          <div class="caption">"May every silent prayer of your heart be answered soon."</div>
+        </div>
+
+        <div class="card" onclick="openHeartFull(this)">
+          <div class="thumb">
+            <img src="./WhatsApp Image 2026-12-20 at 1.39.11 PM (2).jpeg">
+          </div>
+          <div class="caption">"May Allah always surround you with peace and genuine people."</div>
+        </div>
+
+        <div class="card" onclick="openHeartFull(this)">
+          <div class="thumb">
+            <img src="./WhatsApp Image 2026-12-20 at 1.39.09 PM (2).jpeg">
+          </div>
+          <div class="caption">"Wishing you light on every difficult day and joy on every good one."</div>
+        </div>
+
+        <div class="card" onclick="openHeartFull(this)">
+          <div class="thumb">
+            <img src="./WhatsApp Image 2026-12-20 at 1.39.11 PM (3).jpeg">
+          </div>
+          <div class="caption">"May your coming year be gentler, brighter, and full of barakah."</div>
+        </div>
+
+        <div class="card" onclick="openHeartFull(this)">
+          <div class="thumb">
+            <img src="./WhatsApp Image 2026-12-20 at 1.39.12 PM (1).jpeg">
+          </div>
+          <div class="caption">"Always kept in my warmest duas, no matter what."</div>
+        </div>
+
+        <div class="card" onclick="openHeartFull(this)">
+          <div class="thumb">
+            <img src="./aap.jpeg">
+          </div>
+          <div class="caption">"May Allah grant you success in everything you work hard for."</div>
+        </div>
+
+        <div class="card" onclick="openHeartFull(this)">
+          <div class="thumb">
+            <img src="./WhatsApp Image 2026-12-20 at 1.39.10 PM.jpeg">
+          </div>
+          <div class="caption">"May your heart never feel heavy and your smile never fade."</div>
+        </div>
+
+        <div class="card" onclick="openHeartFull(this)">
+          <div class="thumb">
+            <img src="./one.jpeg">
+          </div>
+          <div class="caption">"Praying that every new chapter brings you closer to peace."</div>
+        </div>
+
+        <div class="card" onclick="openHeartFull(this)">
+          <div class="thumb">
+            <img src="./you.jpeg">
+          </div>
+          <div class="caption">"Happy Birthday Sarkar—stay protected, blessed, and happy always."</div>
+        </div>
+      </div>
+    </section>
+    <!--  -->
+<section class="midnight-section" id="midnight-section">
+  <canvas id="starfield-canvas"></canvas>
+  <div class="moon-glow"></div>
+  <div class="crescent-moon"></div>
+
+  <div class="midnight-content">
+    <span class="night-tag">✨ Under The Same Sky</span>
+    <p class="night-sub">Happy Birthday</p>
+    <h2 class="night-main">To my Out of Naseeb person</h2>
+    <p class="night-mid">My Best Friend <span>♥</span></p>
+    <div class="night-name">My Sarkar 🌸</div>
+  </div>
+<!-- </section>  -->
+    <footer>💖 Crafted with care — from your own sir dard ✨</footer>
+  </div>
+
+  <!-- Standard Lightbox (for Face section) -->
+  <div class="overlay" id="img-modal" onclick="closeOnBackdrop(event, 'img-modal')">
+    <div class="box">
+      <button class="x-btn" onclick="closeModal('img-modal')">×</button>
+      <img id="modal-pic" src="" alt="Preview">
+      <p id="modal-text"></p>
+    </div>
+  </div>
+
+  <!-- Full-Page Lightbox (for Heart section) -->
+  <div class="full-overlay" id="full-modal" onclick="closeOnBackdrop(event, 'full-modal')">
+    <button class="full-close" onclick="closeModal('full-modal')">×</button>
+    <img id="full-pic" src="" alt="Full Preview">
+    <p class="full-caption" id="full-text"></p>
+  </div>
+
+  <!-- Shayari Modal (Sirf Heart Emoji, no "Dil Ki Baat" text) -->
+  <div class="overlay" id="shayari-modal" onclick="closeOnBackdrop(event, 'shayari-modal')">
+    <div class="box">
+      <button class="x-btn" onclick="closeModal('shayari-modal')">×</button>
+      <div class="shayari-heart">💖</div>
+      <p class="shayari-text" id="shayari-content"></p>
+    </div>
+  </div>
+
+  <script>
+    // Typing effect
+    const heading = "Happy Birthday Sarkar 🎉";
+    const typedEl = document.getElementById("typed");
+    let idx = 0;
+    (function type() {
+      if (idx < heading.length) {
+        typedEl.textContent += heading.charAt(idx++);
+        setTimeout(type, 80);
+      }
+    })();
+
+    // Floating hearts
+    const hearts = ["💖", "💗", "💕", "🩷", "✨"];
+    const layer = document.getElementById("hearts-layer");
+    for (let i = 0; i < 22; i++) {
+      const el = document.createElement("span");
+      el.className = "heart-float";
+      el.textContent = hearts[i % hearts.length];
+      el.style.left = (Math.random() * 100) + "vw";
+      el.style.fontSize = (16 + Math.random() * 18) + "px";
+      el.style.animationDuration = (8 + Math.random() * 9) + "s";
+      el.style.animationDelay = (Math.random() * 7) + "s";
+      layer.appendChild(el);
+    }
+
+    // 4 Shayari Slots (2, 3, 4 mein apni shayari paste kar lena)
+    const shayariList = {
+      1: `Humne mana ke waqt marham hai, per yeh zakhmo ka hul nahi sahib,<br>lakh dunia bhi hath ajae, apka naimul badal nahi sahib`,
+      2: `Koi poche aapse kon hu mai <br> ap kehdena koi khas nahi <br> ek dost tha pakka kaccha sa <br> ek jhoot tha adha sacha sa <br>Zindagi ka ek saathi tha jo pass hoker bhi pass nahi <br> koi poche apse kon hu mai ap keh dena koi khas nahi`,
+      3: `Aapne kbhi safeed phool dekhe hein? <br>kitne munfarid nazar ate hein kitne pak <br> bilkul wese hi jese ap <br> purkashesh , pak,saaf <br> nigahein ap per akar sakit hojati hein<br> jahan ap moujood hon<br> wahn nazron ka mahamor koi or ho skta ha kia? `,
+      4: `ke jab jab mai apko dekhu <br> dil ko rooh ki khabar lag jae <br> apko na kisi ki nazar lag jae <br> lage agar kuch to meri umer lag jae <br> Ameen`
+    };
+
+    function openShayari(num) {
+      document.getElementById("shayari-content").innerHTML = shayariList[num] || "";
+      document.getElementById("shayari-modal").classList.add("open");
+    }
+
+    function scrollToSections() {
+      document.getElementById("sections-area").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Tab switching
+    function setTab(name) {
+      ["face", "heart"].forEach(k => {
+        document.getElementById("panel-" + k).classList.toggle("active", k === name);
+        document.getElementById("tab-" + k).classList.toggle("active", k === name);
+      });
+      document.getElementById("panel-" + name).scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // Face card lightbox
+    function openFaceCard(cardEl) {
+      const src = cardEl.querySelector("img").src;
+      const text = cardEl.querySelector(".caption").textContent;
+      document.getElementById("modal-pic").src = src;
+      document.getElementById("modal-text").textContent = text;
+      document.getElementById("img-modal").classList.add("open");
+    }
+
+    // Heart card full-page lightbox
+    function openHeartFull(cardEl) {
+      const src = cardEl.querySelector("img").src;
+      const text = cardEl.querySelector(".caption").textContent;
+      document.getElementById("full-pic").src = src;
+      document.getElementById("full-text").textContent = text;
+      document.getElementById("full-modal").classList.add("open");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    // Escape key to close any open modal
+    addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        ["img-modal", "full-modal", "shayari-modal"].forEach(closeModal);
+      }
+    });
+
+    // Confetti
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    const pieces = [];
+
+    function resize() {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+    }
+    resize();
+    addEventListener("resize", resize);
+
+    function burst() {
+      const palette = ["#f43f5e", "#ec4899", "#a855f7", "#fb7185", "#facc15", "#38bdf8"];
+      for (let i = 0; i < 110; i++) {
+        pieces.push({
+          x: Math.random() * canvas.width,
+          y: -15 - Math.random() * 120,
+          w: 6 + Math.random() * 6,
+          h: 8 + Math.random() * 8,
+          c: palette[Math.floor(Math.random() * palette.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.8 + Math.random() * 4,
+          r: Math.random() * 360,
+          vr: (Math.random() - 0.5) * 10
+        });
+      }
+    }
+
+    (function loop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = pieces.length - 1; i >= 0; i--) {
+        const p = pieces[i];
+        p.x += p.vx; p.y += p.vy; p.r += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.r * Math.PI) / 180);
+        ctx.fillStyle = p.c;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+        if (p.y > canvas.height + 24) pieces.splice(i, 1);
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    addEventListener("load", () => setTimeout(burst, 500));
+  </script>
+</body>
+</html>
